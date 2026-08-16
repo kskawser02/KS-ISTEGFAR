@@ -1,0 +1,28 @@
+<!doctype html><html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063d2b"><title>KS ISTEGFAR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#031d15;color:#fff;font-family:Arial,sans-serif}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px;background:linear-gradient(180deg,#063d2b,#021a13)}
+header{text-align:center}.logo{width:92px;height:92px;margin:5px auto 10px;border:2px solid #dfc265;border-radius:25px;display:grid;place-items:center;font-size:31px;font-weight:bold;color:#e6c86b;box-shadow:0 0 25px #d9b95655}
+h1{color:#e6c86b;margin:8px}.sub{color:#b9cfc5}.card{background:#0a4a35;border:1px solid #d9b95655;border-radius:22px;padding:18px;margin:15px 0}.count{text-align:center;font-size:70px;font-weight:bold;color:#f0d46e}.center{text-align:center}.bar{height:10px;background:#183e31;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#e1c35f;width:0}button{width:100%;border:0;border-radius:18px;padding:17px;margin-top:10px;font-size:18px;font-weight:bold;background:#dfc05b;color:#062419}.secondary{background:#174f3c;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#073b2b;padding:15px;border-radius:16px}.gold{color:#e6c86b}.small{font-size:13px;color:#b9cfc5}
+</style></head><body><main class="app">
+<header><div class="logo">KS</div><h1>KS ISTEGFAR</h1><div class="sub">আল্লাহর স্মরণে হৃদয়ের শান্তি 🤲</div></header>
+<section class="card"><div class="center">আস্তাগফিরুল্লাহ</div><div id="count" class="count">0</div><div class="center small">আজকের লক্ষ্য: ১০০০ বার</div><div class="bar"><i id="progress"></i></div>
+<button onclick="add()">📿 ইস্তিগফার +১</button><button class="secondary" onclick="resetC()">↻ আজকের কাউন্টার রিসেট</button></section>
+<section class="card"><h2 class="gold">✨ আজকের জিকির</h2><div class="grid">
+<div class="item"><b>سُبْحَانَ اللَّهِ</b><br>সুবহানাল্লাহ<br><span class="small">৩৩ বার</span></div>
+<div class="item"><b>الْحَمْدُ لِلَّهِ</b><br>আলহামদুলিল্লাহ<br><span class="small">৩৩ বার</span></div>
+<div class="item"><b>اللَّهُ أَكْبَرُ</b><br>আল্লাহু আকবার<br><span class="small">৩৪ বার</span></div>
+<div class="item"><b>أَسْتَغْفِرُ اللَّهَ</b><br>আস্তাগফিরুল্লাহ<br><span class="small">যতবার মনে আসে</span></div>
+</div></section>
+<section class="card"><h2 class="gold">🤲 দোয়া</h2><div>رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ</div><p class="small">হে আমার রব, আমাকে ক্ষমা করুন এবং আমার তওবা কবুল করুন।</p></section>
+<section class="card"><h2 class="gold">📊 আজকের হিসাব</h2><div id="stats" class="small"></div></section>
+</main>
+<script>
+let c=Number(localStorage.getItem("ks_istegfar_count")||0);
+function render(){document.getElementById("count").textContent=c;document.getElementById("progress").style.width=Math.min(100,c/10)+"%";document.getElementById("stats").textContent="আজ পড়েছেন: "+c+" বার • বাকি: "+Math.max(0,1000-c)+" বার";}
+function add(){c++;localStorage.setItem("ks_istegfar_count",c);render();if(navigator.vibrate)navigator.vibrate(25)}
+function resetC(){if(confirm("আজকের কাউন্টার রিসেট করবেন?")){c=0;localStorage.setItem("ks_istegfar_count",0);render()}}
+render();
+</script></body></html>
